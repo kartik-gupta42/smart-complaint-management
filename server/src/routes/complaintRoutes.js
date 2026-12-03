@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { createComplaint, dashboardStats, getComplaint, listComplaints, updateComplaint } from '../controllers/complaintController.js'; import { authorize, protect } from '../middleware/auth.js'; import { uploadImage } from '../middleware/upload.js';
+const router = Router(); router.use(protect); router.get('/stats', dashboardStats); router.route('/').get(listComplaints).post(uploadImage, createComplaint); router.route('/:id').get(getComplaint).patch(authorize('admin'), updateComplaint); export default router;
